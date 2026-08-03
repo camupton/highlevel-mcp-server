@@ -19,6 +19,10 @@ export interface HighLevelEnv {
 	// HighLevel
 	HIGHLEVEL_API_BASE?: string; // Defaults to 'https://services.leadconnectorhq.com'
 
+	// GHL OAuth (for refreshing stale location tokens — see token-manager.ts)
+	GHL_CLIENT_ID?: string;
+	GHL_CLIENT_SECRET?: string;
+
 	// Cache settings
 	TOKEN_CACHE_TTL?: string; // Milliseconds, defaults to 300000 (5 min)
 	CLIENT_CACHE_TTL?: string; // Milliseconds, defaults to 600000 (10 min)
@@ -48,6 +52,9 @@ export interface CachedClient {
 export interface LocationData {
 	location_id: string;
 	access_token: string;
+	refresh_token: string | null;
+	expires_at: number | string | null;
+	oauth_status: string | null;
 	company_id: string | null;
 	location_name: string | null;
 }

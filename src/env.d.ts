@@ -15,6 +15,10 @@ declare namespace Cloudflare {
 		// HighLevel Configuration
 		HIGHLEVEL_API_BASE?: string;
 
+		// GHL OAuth (for refreshing stale location tokens — see token-manager.ts)
+		GHL_CLIENT_ID?: string;
+		GHL_CLIENT_SECRET?: string;
+
 		// Cache Configuration
 		TOKEN_CACHE_TTL?: string;
 		CLIENT_CACHE_TTL?: string;
