@@ -582,9 +582,14 @@ response payloads and token fragments.
 Run the focused regression checks without installing dependencies on Node22.24+:
 
 ```sh
-node --experimental-strip-types --test test/location-response.test.mjs
+node --experimental-strip-types --test test/location-response.test.mjs test/message-pagination.test.mjs
 ```
 
 The stock `test/index.spec.ts` is the original Hello World template; it is not
 representative MCP acceptance. Verify the deployed18-tool catalog and a scoped
 location read separately.
+
+Conversation message pagination uses the provider's `lastMessageId` query cursor
+and nested continuation metadata. Repeated message IDs and exhausted page limits
+fail explicitly instead of reporting incomplete or duplicate history. Explicit
+continuation metadata takes priority over page length.
