@@ -583,7 +583,7 @@ interface Location {
 
 function formatLocation(data: unknown): string {
 	const response = data as { location?: Location };
-	const location = response.location ?? (data as Location);
+	const location = response?.location ?? (data as Location);
 
 	if (!location || !location.id) {
 		return 'Location details not available.';

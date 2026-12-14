@@ -16,6 +16,10 @@ test('preserves bare location compatibility', () => {
   assert.equal(formatResponse('/locations/location-fixture', location),
     formatResponse('/locations/location-fixture', { location }));
 });
+test('handles null and undefined responses without throwing', () => {
+  assert.equal(formatResponse('/locations/location-fixture', null), 'No data returned.');
+  assert.equal(formatResponse('/locations/location-fixture', undefined), 'No data returned.');
+});
 test('does not invent a location when the response lacks identity', () => {
   assert.equal(formatResponse('/locations/location-fixture', { location: {} }), 'Location details not available.');
 });
